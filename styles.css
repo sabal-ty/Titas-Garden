@@ -375,6 +375,7 @@ button {
 }
 
 .plants {
+  overflow-x: clip;
   padding: 4rem var(--gutter) 0;
   background: var(--cream);
   color: #2f3e34;
@@ -462,8 +463,9 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-inline: calc(var(--gutter) * -1);
-  padding: 1.5rem var(--gutter);
+  /* stretch edge to edge while the text stays lined up with the grid above */
+  margin-inline: calc(50% - 50vw);
+  padding: 1.5rem calc(50vw - 50%);
   background: #e8edd6;
 }
 
@@ -493,23 +495,84 @@ button {
 }
 
 .about {
-  display: grid;
-  grid-template-columns: 5fr 6fr;
-  align-items: center;
-  gap: 3rem;
-  padding: 3rem var(--gutter);
-  background: var(--green);
+  padding: 9rem var(--gutter);
+  background:
+    /* top fades out of the sage bar above, bottom into the cream section below */
+    linear-gradient(
+      to bottom,
+      #e8edd6 0%,
+      rgba(232, 237, 214, 0.85) 20%,
+      rgba(232, 237, 214, 0.5) 45%,
+      rgba(232, 237, 214, 0.2) 70%,
+      rgba(232, 237, 214, 0) 100%
+    ) top / 100% 8rem no-repeat,
+    linear-gradient(
+      to top,
+      var(--cream) 0%,
+      rgba(246, 244, 232, 0.85) 20%,
+      rgba(246, 244, 232, 0.5) 45%,
+      rgba(246, 244, 232, 0.2) 70%,
+      rgba(246, 244, 232, 0) 100%
+    ) bottom / 100% 8rem no-repeat,
+    /* soft glows so the glass card has something to blur */
+    radial-gradient(circle at 15% 35%, rgba(217, 232, 164, 0.22), transparent 45%),
+    radial-gradient(circle at 85% 70%, rgba(110, 170, 120, 0.25), transparent 45%),
+    var(--green);
   color: var(--cream);
   font-family: var(--font-secondary);
   font-size: 0.9rem;
 }
 
-.about_photo img {
-  border-radius: 999px 999px 0 0; 
+.about_card {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  align-items: stretch;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 24px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Photo fills the left side; only its right edge softly fades into the card */
+.about .about_photo {
+  position: relative;
+  max-width: none;
+}
+
+.about .about_photo img {
+  height: 100%;
+  min-height: 420px;
+  aspect-ratio: auto;
+  border-radius: 0;
+  /* right edge fades into the glass; the plant stays fully visible */
+  -webkit-mask-image: linear-gradient(to right, #000 70%, transparent);
+  mask-image: linear-gradient(to right, #000 70%, transparent);
+}
+
+.about_content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* vertically centered in the right side */
+  max-width: 34rem;
+  margin-inline: auto;     /* block centered within the right column */
+  padding: 2.5rem 2rem;
+}
+
+.about_content p {
+  margin-bottom: 1rem;
 }
 
 .about h2 {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.about_closing {
+  margin-top: 1.25rem;
 }
 
 .about_eyebrow,
@@ -525,6 +588,12 @@ button {
 
 .about_story {
   line-height: 1.4;
+}
+
+.about_address {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  margin-bottom: 0;
 }
 
 .about_list li {
@@ -1012,8 +1081,22 @@ button {
     justify-self: start;
   }
 
-  .about {
+  .about_card {
     grid-template-columns: 1fr;
+  }
+
+  .about .about_photo img {
+    min-height: 0;
+    height: 320px;
+  }
+
+  .about .about_photo img {
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+    mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  }
+
+  .about_content {
+    padding: 1rem 1.5rem 2rem;
   }
 
   .plants_grid,
