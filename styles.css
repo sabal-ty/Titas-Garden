@@ -123,6 +123,35 @@ button {
   padding: 0.9rem 1.5rem;
   border: 1px solid var(--green);
   border-radius: 999px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(31, 61, 43, 0.14);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+
+  .btn:hover,
+  .btn:focus-visible,
+  .btn:active {
+    transform: none;
+  }
 }
 
 .btn_primary {
@@ -1212,5 +1241,380 @@ button {
   .plants_grid,
   .help_grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile and tablet hero: photo behind the headline, fade + glass for readability */
+@media (max-width: 960px) {
+  .home {
+    --hero-photo: 110vw; /* same framing at every width up to 960px */
+
+    position: relative;
+    isolation: isolate;
+    padding: calc(var(--hero-photo) * 0.72) 1rem 1.5rem;
+    background: var(--green);
+    color: var(--cream);
+  }
+
+  .home .home_photo {
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--hero-photo);
+    z-index: -1;
+    max-width: none;
+  }
+
+  .home .home_photo img {
+    height: 100%;
+    aspect-ratio: auto;
+    border-radius: 0;
+    object-position: center; /* skips the empty sky */
+  }
+
+  /* the fade: clear at the top, dark behind the text */
+  .home_photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(31, 61, 43, 0) 45%,
+      rgba(31, 61, 43, 0.7) 72%,
+      var(--green) 100%
+    );
+  }
+
+  .home .home_photo figcaption {
+    display: none;
+  }
+
+  .home_content .home_eyebrow,
+  .home h1 {
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+  }
+
+  .home_content {
+    width: 100%;
+    max-width: 34rem;
+    margin-inline: auto;
+  }
+
+  .home h1 {
+    font-size: clamp(2.5rem, 12vw, 3.5rem);
+  }
+
+  .home_glass {
+    padding: 1.5rem 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  .home_actions .btn {
+    flex: 1 1 100%;
+    border-color: var(--cream);
+    color: var(--cream);
+    text-align: center;
+  }
+
+  .home_actions .btn_primary {
+    background: var(--lime);
+    border-color: var(--lime);
+    color: var(--green);
+  }
+}
+
+/* Tablet: shorter photo, and logo left / menu right */
+@media (min-width: 641px) and (max-width: 960px) {
+  .home {
+    --hero-photo: 90vw;
+    padding-top: calc(var(--hero-photo) * 0.66);
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+  }
+}
+
+/* Center all text on mobile and tablet */
+@media (max-width: 960px) {
+  main,
+  .footer {
+    text-align: center;
+  }
+
+  .home_content p,
+  .categories_intro,
+  .plants_intro,
+  .footer_note {
+    margin-inline: auto;
+  }
+
+  .home_actions,
+  .categories_header,
+  .gallery_header {
+    justify-content: center;
+  }
+
+  .info_strip {
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 0.5rem;
+  }
+
+  .plants_cta {
+    flex-direction: column;
+  }
+
+  .help_icon {
+    margin-inline: auto;
+  }
+
+  .faq summary {
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .footer_main {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .footer_visit {
+    justify-self: center;
+    text-align: center;
+  }
+
+  .footer_bottom {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .footer_bottom p:last-child {
+    text-align: center;
+  }
+}
+
+@media (max-width: 960px) {
+  .plants_cta {
+    align-items: center;
+  }
+
+  .contact_link {
+    gap: 0.6rem;
+  }
+
+  .contact_link_title {
+    white-space: nowrap;
+  }
+
+  .contact_link_arrow {
+    margin-left: 0;
+  }
+}
+
+/* Very small phones: keep the Facebook button inside its card */
+@media (max-width: 380px) {
+  .contact_link {
+    max-width: 100%;
+    padding-right: 1.25rem;
+  }
+
+  .contact_link_title {
+    font-size: 1rem;
+  }
+
+  .contact_link_arrow {
+    display: none;
+  }
+}
+
+/* Garden-inspired hover details */
+.header .ul_li a {
+  position: relative;
+  display: inline-block;
+  padding-block: 0.35rem;
+  transition: color 0.2s ease;
+}
+
+.header .ul_li a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--green);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.header .ul_li a:hover,
+.header .ul_li a:focus-visible {
+  color: var(--green);
+}
+
+.header .ul_li a:hover::after,
+.header .ul_li a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.category_card,
+.plant_card,
+.help_card,
+.contact_card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.category_card img {
+  transition: transform 0.45s ease, filter 0.35s ease;
+}
+
+.category_card:hover img {
+  transform: scale(1.035);
+  filter: saturate(1.08);
+}
+
+.category_card h3,
+.plant_name {
+  transition: color 0.2s ease;
+}
+
+.category_card:hover h3,
+.plant_card:hover .plant_name {
+  color: #587747;
+}
+
+.plant_card:hover .plant_media img {
+  transform: scale(1.06);
+}
+
+.plant_media img {
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.plant_badge {
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.plant_card:hover .plant_badge {
+  background: var(--green);
+  color: var(--cream);
+  transform: translateY(2px);
+}
+
+.help_card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(31, 61, 43, 0.1);
+}
+
+.help_icon {
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.help_card:hover .help_icon {
+  transform: rotate(-7deg) scale(1.08);
+  background: #cbdc91;
+}
+
+.gallery_grid img {
+  transition: transform 0.35s ease, box-shadow 0.35s ease, filter 0.35s ease;
+}
+
+.gallery_grid img:hover {
+  position: relative;
+  z-index: 1;
+  transform: scale(1.025);
+  filter: saturate(1.08);
+  box-shadow: 0 10px 24px rgba(31, 61, 43, 0.2);
+}
+
+.plants_cta_link,
+.faq_intro > a {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.plants_cta_link:hover,
+.plants_cta_link:focus-visible,
+.faq_intro > a:hover,
+.faq_intro > a:focus-visible {
+  color: #587747;
+  text-decoration-color: currentColor;
+}
+
+.faq summary {
+  transition: color 0.2s ease;
+}
+
+.faq summary:hover,
+.faq summary:focus-visible {
+  color: #587747;
+}
+
+.faq summary::after {
+  transition: transform 0.2s ease;
+}
+
+.faq details[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.contact_card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 46px rgba(31, 61, 43, 0.16);
+}
+
+.footer_logo img {
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.footer_logo:hover img,
+.footer_logo:focus-visible img {
+  transform: translateY(-3px);
+  opacity: 0.88;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header .ul_li a,
+  .header .ul_li a::after,
+  .category_card,
+  .category_card img,
+  .category_card h3,
+  .plant_card,
+  .plant_media img,
+  .plant_badge,
+  .plant_name,
+  .help_card,
+  .help_icon,
+  .gallery_grid img,
+  .plants_cta_link,
+  .faq_intro > a,
+  .faq summary,
+  .faq summary::after,
+  .contact_card,
+  .footer_logo img {
+    transition: none;
+  }
+
+  .category_card:hover img,
+  .plant_card:hover .plant_media img,
+  .plant_card:hover .plant_badge,
+  .help_card:hover,
+  .help_card:hover .help_icon,
+  .gallery_grid img:hover,
+  .contact_card:hover,
+  .footer_logo:hover img {
+    transform: none;
   }
 }
