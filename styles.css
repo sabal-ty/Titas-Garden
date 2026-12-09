@@ -1,3 +1,34 @@
+/* ==========================================================================
+   TITA'S GARDEN — STYLESHEET
+
+   TABLE OF CONTENTS
+   01. Fonts
+   02. Design tokens (CSS variables)
+   03. Reset & base elements
+   04. Components (buttons, text links)
+   05. Shared content-section styles
+   06. Header & navigation
+   07. Hero (#home)
+   08. Info strip
+   09. Categories ("Find your next favorite plant")
+   10. Plants (#plants)
+   11. About (#about)
+   12. Trivia / "Did you know?" (#services, .help)
+   13. Gallery (#gallery)
+   14. FAQ
+   15. Contact (#contact)
+   16. Footer
+   17. Accessibility: reduced motion
+
+   Responsive rules live inside the section they belong to,
+   directly below that section's base styles.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   01. FONTS
+   ========================================================================== */
+
 @font-face {
   font-family: "Inter";
   src: url("fonts/Inter/Inter-VariableFont_opsz,wght.ttf") format("truetype");
@@ -20,25 +51,41 @@
   font-display: swap;
 }
 
+
+/* ==========================================================================
+   02. DESIGN TOKENS
+   ========================================================================== */
+
 :root {
+  /* Typography */
   --font-primary: "Playfair Display", Georgia, serif;
   --font-secondary: "Inter", system-ui, sans-serif;
 
+  /* Colors */
   --green: #1f3d2b;
+  --green-soft: #587747;
+  /* hover accent */
   --cream: #f6f4e8;
   --sage: #e9efd8;
+  --sage-mist: #e8edd6;
   --lime: #d9e8a4;
   --pill: #eceedc;
   --line: #dfe3d0;
+  --footer-line: #4a6454;
 
+  /* Layout */
   --header-height: 81px;
   --strip-height: 44px;
-  
   --home-pad: clamp(1.25rem, 6vh, 4rem);
-  
   --gutter: max(1.5rem, calc((100% - 1200px) / 2));
 }
 
+
+/* ==========================================================================
+   03. RESET & BASE ELEMENTS
+   ========================================================================== */
+
+/* Reset */
 *,
 *::before,
 *::after {
@@ -60,6 +107,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Headings */
 h1,
 h2,
 h3 {
@@ -81,6 +129,7 @@ h3 {
   font-size: 1.5rem;
 }
 
+/* Text, links & lists */
 p {
   margin-bottom: 1rem;
 }
@@ -99,6 +148,7 @@ ul {
   list-style: none;
 }
 
+/* Media */
 img,
 svg {
   display: block;
@@ -110,6 +160,7 @@ svg {
   stroke: currentColor;
 }
 
+/* Form controls */
 button {
   font: inherit;
   color: inherit;
@@ -117,6 +168,22 @@ button {
   border: none;
   cursor: pointer;
 }
+
+/* Tablet & mobile: center-align all page text */
+@media (max-width: 960px) {
+
+  main,
+  .footer {
+    text-align: center;
+  }
+}
+
+
+/* ==========================================================================
+   04. COMPONENTS
+   ========================================================================== */
+
+/* --- Buttons ------------------------------------------------------------ */
 
 .btn {
   display: inline-block;
@@ -142,18 +209,6 @@ button {
   outline-offset: 3px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .btn {
-    transition: none;
-  }
-
-  .btn:hover,
-  .btn:focus-visible,
-  .btn:active {
-    transform: none;
-  }
-}
-
 .btn_primary {
   background: var(--green);
   color: #fff;
@@ -169,25 +224,30 @@ button {
   color: var(--green);
 }
 
-.categories_title,
-.plants_title {
-  font-size: clamp(2.5rem, 5vw, 3.5rem);
-  line-height: 1.1;
+/* --- Underline-on-hover text links (plants CTA, FAQ intro) -------------- */
+
+.plants_cta_link,
+.faq_intro>a {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
 
-.home_photo img,
-.about_photo img {
-  width: 100%;
-  aspect-ratio: 1 / 1.1;
-  object-fit: cover;
+.plants_cta_link:hover,
+.plants_cta_link:focus-visible,
+.faq_intro>a:hover,
+.faq_intro>a:focus-visible {
+  color: var(--green-soft);
+  text-decoration-color: currentColor;
 }
 
-.plant_media img,
-.gallery_grid img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+
+/* ==========================================================================
+   05. SHARED CONTENT-SECTION STYLES
+   Trivia (.help), Gallery, FAQ and Contact share the same padding, text
+   color, font and small uppercase label. Backgrounds are set per section.
+   ========================================================================== */
 
 .help,
 .gallery,
@@ -196,16 +256,6 @@ button {
   padding: 4rem var(--gutter);
   color: var(--green);
   font-family: var(--font-secondary);
-}
-
-.help,
-.faq {
-  background: var(--cream);
-}
-
-.gallery,
-.contact {
-  background: var(--sage);
 }
 
 .help_label,
@@ -217,9 +267,10 @@ button {
   text-transform: uppercase;
 }
 
-.help_card {
-  padding: 1.5rem 1.25rem;
-}
+
+/* ==========================================================================
+   06. HEADER & NAVIGATION
+   ========================================================================== */
 
 .header {
   position: sticky;
@@ -243,6 +294,70 @@ button {
   gap: 2rem;
 }
 
+/* Nav links: animated underline on hover */
+.header .ul_li a {
+  position: relative;
+  display: inline-block;
+  padding-block: 0.35rem;
+  transition: color 0.2s ease;
+}
+
+.header .ul_li a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--green);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.header .ul_li a:hover,
+.header .ul_li a:focus-visible {
+  color: var(--green);
+}
+
+.header .ul_li a:hover::after,
+.header .ul_li a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Header — tablet: logo left, menu right */
+@media (min-width: 641px) and (max-width: 960px) {
+  .header {
+    display: flex;
+    justify-content: space-between;
+  }
+}
+
+/* Header — mobile: logo stacked above menu */
+@media (max-width: 640px) {
+  .header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-block: 0.5rem;
+  }
+
+  .nav_logo img {
+    height: 48px;
+  }
+
+  .ul_li {
+    gap: 1.1rem;
+    font-size: 0.9rem;
+  }
+}
+
+
+/* ==========================================================================
+   07. HERO (#home)
+   ========================================================================== */
+
 .home {
   min-height: calc(100dvh - var(--header-height) - var(--strip-height));
   display: grid;
@@ -254,15 +369,9 @@ button {
   color: var(--green);
 }
 
-.home_eyebrow {
-  font-size: 0.85rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-
+/* Hero — text column */
 .home h1 {
   margin-bottom: clamp(0.75rem, 3vh, 1.5rem);
-  
   font-size: clamp(3rem, min(6vw, 8.5vh), 5.5rem);
   line-height: 1.05;
 }
@@ -277,6 +386,8 @@ button {
   margin-bottom: clamp(0.75rem, 3.5vh, 2rem);
   font-size: 0.85rem;
   line-height: 1.7;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
 }
 
 .home_content .home_tagline {
@@ -295,24 +406,135 @@ button {
   padding-block: clamp(0.6rem, 1.9vh, 0.9rem);
 }
 
+/* Hero — photo column */
 .home_photo {
   justify-self: end;
   width: 100%;
-  
-  max-width: min(
-    480px,
-    max(240px, calc((100dvh - var(--header-height) - var(--strip-height) - 2 * var(--home-pad) - 3rem) / 1.1))
-  );
+  max-width: min(480px,
+      max(240px, calc((100dvh - var(--header-height) - var(--strip-height) - 2 * var(--home-pad) - 3rem) / 1.1)));
 }
 
 .home_photo img {
-  border-radius: 999px 999px 12px 12px; 
+  width: 100%;
+  aspect-ratio: 1 / 1.1;
+  border-radius: 999px 999px 12px 12px;
+  object-fit: cover;
 }
 
 .home_photo figcaption {
   margin-top: 0.75rem;
   font-size: 0.85rem;
 }
+
+/* Hero — tablet & mobile: photo behind the headline, fade + glass for readability */
+@media (max-width: 960px) {
+  .home {
+    --hero-photo: 110vw;
+    /* same framing at every width up to 960px */
+
+    position: relative;
+    isolation: isolate;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    min-height: auto;
+    padding: calc(var(--hero-photo) * 0.72) 1rem 1.5rem;
+    background: var(--green);
+    color: var(--cream);
+  }
+
+  .home_content {
+    width: 100%;
+    max-width: 34rem;
+    margin-inline: auto;
+  }
+
+  .home_content p {
+    margin-inline: auto;
+  }
+
+  .home_content .home_eyebrow,
+  .home h1 {
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+  }
+
+  .home h1 {
+    font-size: clamp(2.5rem, 12vw, 3.5rem);
+  }
+
+  .home .home_photo {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    justify-self: start;
+    max-width: none;
+    height: var(--hero-photo);
+  }
+
+  .home .home_photo img {
+    height: 100%;
+    aspect-ratio: auto;
+    border-radius: 0;
+    object-position: center;
+    /* skips the empty sky */
+  }
+
+  /* the fade: clear at the top, dark behind the text */
+  .home_photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom,
+        rgba(31, 61, 43, 0) 45%,
+        rgba(31, 61, 43, 0.7) 72%,
+        var(--green) 100%);
+  }
+
+  .home .home_photo figcaption {
+    display: none;
+  }
+
+  .home_glass {
+    padding: 1.5rem 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  .home_actions {
+    justify-content: center;
+  }
+
+  .home_actions .btn {
+    flex: 1 1 100%;
+    border-color: var(--cream);
+    color: var(--cream);
+    text-align: center;
+  }
+
+  .home_actions .btn_primary {
+    background: var(--lime);
+    border-color: var(--lime);
+    color: var(--green);
+  }
+}
+
+/* Hero — tablet only: shorter photo */
+@media (min-width: 641px) and (max-width: 960px) {
+  .home {
+    --hero-photo: 90vw;
+    padding-top: calc(var(--hero-photo) * 0.66);
+  }
+}
+
+
+/* ==========================================================================
+   08. INFO STRIP
+   ========================================================================== */
 
 .info_strip {
   display: flex;
@@ -329,6 +551,20 @@ button {
 .info_content:first-child {
   color: var(--lime);
 }
+
+/* Info strip — tablet & mobile: stacked and centered */
+@media (max-width: 960px) {
+  .info_strip {
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 0.5rem;
+  }
+}
+
+
+/* ==========================================================================
+   09. CATEGORIES ("Find your next favorite plant")
+   ========================================================================== */
 
 .categories {
   padding: 4rem var(--gutter) 3rem;
@@ -348,6 +584,8 @@ button {
 
 .categories_title {
   font-family: var(--font-primary);
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  line-height: 1.1;
 }
 
 .categories_label {
@@ -369,17 +607,20 @@ button {
   margin-bottom: 1.5rem;
 }
 
+/* Category card */
 .category_card img {
   width: 100%;
   aspect-ratio: 3 / 2;
   margin-bottom: 1rem;
   border-radius: 4px;
   object-fit: cover;
+  transition: transform 0.45s ease, filter 0.35s ease;
 }
 
 .category_card h3 {
   margin-bottom: 0.4rem;
   font-size: 1.5rem;
+  transition: color 0.2s ease;
 }
 
 .category_card p {
@@ -387,21 +628,37 @@ button {
   font-size: 0.85rem;
 }
 
-.category_link {
-  font-size: 0.8rem;
+.category_card:hover img {
+  transform: scale(1.035);
+  filter: saturate(1.08);
 }
 
-.category_link:hover,
-.category_link:focus-visible {
-  color: var(--green);
-  text-decoration: underline;
+.category_card:hover h3 {
+  color: var(--green-soft);
 }
 
-.categories_note {
-  margin: 0;
-  font-size: 0.7rem;
-  color: #5d6b62;
+/* Categories — tablet & mobile */
+@media (max-width: 960px) {
+
+  .categories_intro {
+    margin-inline: auto;
+  }
+
+  .categories_header {
+    justify-content: center;
+  }
 }
+
+@media (max-width: 640px) {
+  .categories {
+    padding-block: 3rem;
+  }
+}
+
+
+/* ==========================================================================
+   10. PLANTS (#plants)
+   ========================================================================== */
 
 .plants {
   overflow-x: clip;
@@ -411,6 +668,7 @@ button {
   font-family: var(--font-secondary);
 }
 
+/* Plants — section header */
 .plants_header {
   margin-bottom: 2rem;
 }
@@ -424,6 +682,8 @@ button {
 
 .plants_title {
   margin-bottom: 1rem;
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  line-height: 1.1;
   color: var(--green);
 }
 
@@ -432,6 +692,7 @@ button {
   margin-bottom: 0.9rem;
 }
 
+/* Plants — card grid */
 .plants_grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -454,11 +715,10 @@ button {
 }
 
 .plant_media img {
-  transition: transform 0.4s;
-}
-
-.plant_card:hover .plant_media img {
-  transform: scale(1.04);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .plant_badge {
@@ -473,12 +733,14 @@ button {
   letter-spacing: 0.04em;
   line-height: 1;
   text-transform: uppercase;
+  transition: background-color 0.25s ease, transform 0.25s ease;
 }
 
 .plant_name {
   margin-bottom: 0.35rem;
   font-size: 1.1rem;
   color: var(--green);
+  transition: color 0.2s ease;
 }
 
 .plant_desc {
@@ -487,6 +749,22 @@ button {
   line-height: 1.4;
 }
 
+/* Plant card hover */
+.plant_card:hover .plant_media img {
+  transform: scale(1.06);
+}
+
+.plant_card:hover .plant_badge {
+  background: var(--green);
+  color: var(--cream);
+  transform: translateY(2px);
+}
+
+.plant_card:hover .plant_name {
+  color: var(--green-soft);
+}
+
+/* Plants — call-to-action bar */
 .plants_cta {
   display: flex;
   align-items: center;
@@ -495,7 +773,7 @@ button {
   /* stretch edge to edge while the text stays lined up with the grid above */
   margin-inline: calc(50% - 50vw);
   padding: 1.5rem calc(50vw - 50%);
-  background: #e8edd6;
+  background: var(--sage-mist);
 }
 
 .plants_cta p {
@@ -518,31 +796,62 @@ button {
   white-space: nowrap;
 }
 
-.plants_cta_link:hover {
-  color: var(--green);
-  text-decoration: underline;
+/* Plants — responsive */
+@media (max-width: 1100px) {
+  .plants_grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
+
+@media (max-width: 960px) {
+  .plants_grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .plants_intro {
+    margin-inline: auto;
+  }
+
+  .plants_cta {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .plants {
+    padding-top: 3rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .plants_grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==========================================================================
+   11. ABOUT (#about)
+   Dark green "glass" card; photo on the left fades into the card.
+   ========================================================================== */
 
 .about {
   padding: 9rem var(--gutter);
   background:
     /* top fades out of the sage bar above, bottom into the cream section below */
-    linear-gradient(
-      to bottom,
-      #e8edd6 0%,
+    linear-gradient(to bottom,
+      var(--sage-mist) 0%,
       rgba(232, 237, 214, 0.85) 20%,
       rgba(232, 237, 214, 0.5) 45%,
       rgba(232, 237, 214, 0.2) 70%,
-      rgba(232, 237, 214, 0) 100%
-    ) top / 100% 8rem no-repeat,
-    linear-gradient(
-      to top,
+      rgba(232, 237, 214, 0) 100%) top / 100% 8rem no-repeat,
+    linear-gradient(to top,
       var(--cream) 0%,
       rgba(246, 244, 232, 0.85) 20%,
       rgba(246, 244, 232, 0.5) 45%,
       rgba(246, 244, 232, 0.2) 70%,
-      rgba(246, 244, 232, 0) 100%
-    ) bottom / 100% 8rem no-repeat,
+      rgba(246, 244, 232, 0) 100%) bottom / 100% 8rem no-repeat,
     /* soft glows so the glass card has something to blur */
     radial-gradient(circle at 15% 35%, rgba(217, 232, 164, 0.22), transparent 45%),
     radial-gradient(circle at 85% 70%, rgba(110, 170, 120, 0.25), transparent 45%),
@@ -552,6 +861,11 @@ button {
   font-size: 0.9rem;
 }
 
+.about h2 {
+  margin-bottom: 1.25rem;
+}
+
+/* About — glass card */
 .about_card {
   display: grid;
   grid-template-columns: 5fr 6fr;
@@ -567,41 +881,35 @@ button {
     inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
-/* Photo fills the left side; only its right edge softly fades into the card */
-.about .about_photo {
+/* About — photo: fills the left side; only its right edge softly fades into the card */
+.about_photo {
   position: relative;
-  max-width: none;
 }
 
-.about .about_photo img {
+.about_photo img {
+  width: 100%;
   height: 100%;
   min-height: 420px;
-  aspect-ratio: auto;
-  border-radius: 0;
+  object-fit: cover;
   /* right edge fades into the glass; the plant stays fully visible */
   -webkit-mask-image: linear-gradient(to right, #000 70%, transparent);
   mask-image: linear-gradient(to right, #000 70%, transparent);
 }
 
+/* About — text column */
 .about_content {
   display: flex;
   flex-direction: column;
-  justify-content: center; /* vertically centered in the right side */
+  justify-content: center;
+  /* vertically centered in the right side */
   max-width: 34rem;
-  margin-inline: auto;     /* block centered within the right column */
+  margin-inline: auto;
+  /* block centered within the right column */
   padding: 2.5rem 2rem;
 }
 
 .about_content p {
   margin-bottom: 1rem;
-}
-
-.about h2 {
-  margin-bottom: 1.25rem;
-}
-
-.about_closing {
-  margin-top: 1.25rem;
 }
 
 .about_eyebrow,
@@ -619,48 +927,64 @@ button {
   line-height: 1.4;
 }
 
-.about_address {
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  margin-bottom: 0;
-}
-
 .about_list li {
   margin-bottom: 0.5rem;
 }
 
-.help h2,
-.contact h2 {
+.about_closing {
+  margin-top: 1.25rem;
+}
+
+.about_address {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+/* About — tablet & mobile: photo stacks above the text and fades downward */
+@media (max-width: 960px) {
+  .about_card {
+    grid-template-columns: 1fr;
+  }
+
+  .about_photo img {
+    min-height: 0;
+    height: 320px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+    mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  }
+
+  .about_content {
+    padding: 1rem 1.5rem 2rem;
+  }
+}
+
+
+/* ==========================================================================
+   12. TRIVIA — "Did you know?" (#services, .help)
+   ========================================================================== */
+
+.help {
+  background: var(--cream);
+}
+
+.help h2 {
   margin-bottom: 2rem;
 }
 
 .help_grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  align-items: start; 
+  align-items: start;
   gap: 1rem;
 }
 
+/* Trivia card */
 .help_card {
+  padding: 1.5rem 1.25rem;
   background: var(--pill);
   font-size: 0.85rem;
   line-height: 1.5;
-}
-
-.help_icon {
-  display: grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  margin-bottom: 1rem;
-  border-radius: 50%;
-  background: var(--lime);
-}
-
-.help_icon svg {
-  width: 1rem;
-  height: 1rem;
-  stroke-width: 2;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .help_card h3 {
@@ -677,6 +1001,60 @@ button {
   font-weight: 500;
 }
 
+.help_icon {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: var(--lime);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.help_icon svg {
+  width: 1rem;
+  height: 1rem;
+  stroke-width: 2;
+}
+
+/* Trivia card hover */
+.help_card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(31, 61, 43, 0.1);
+}
+
+.help_card:hover .help_icon {
+  transform: rotate(-7deg) scale(1.08);
+  background: #cbdc91;
+}
+
+/* Trivia — responsive */
+@media (max-width: 960px) {
+  .help_grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .help_icon {
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .help_grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==========================================================================
+   13. GALLERY (#gallery)
+   ========================================================================== */
+
+.gallery {
+  background: var(--sage);
+}
+
 .gallery_header {
   display: flex;
   justify-content: space-between;
@@ -690,6 +1068,7 @@ button {
   margin-bottom: 0.75rem;
 }
 
+/* Gallery — photo mosaic (3 columns; each image spans a custom row range) */
 .gallery_grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -699,7 +1078,11 @@ button {
 }
 
 .gallery_grid img {
+  width: 100%;
+  height: 100%;
   border-radius: 4px;
+  object-fit: cover;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, filter 0.35s ease;
 }
 
 .gallery_grid img:nth-child(1) {
@@ -726,23 +1109,58 @@ button {
   grid-area: 6 / 3 / 13 / 4;
 }
 
+.gallery_grid img:hover {
+  position: relative;
+  z-index: 1;
+  transform: scale(1.025);
+  filter: saturate(1.08);
+  box-shadow: 0 10px 24px rgba(31, 61, 43, 0.2);
+}
+
 .gallery_note {
   margin: 0;
   font-size: 0.75rem;
 }
+
+/* Gallery — responsive */
+@media (max-width: 960px) {
+  .gallery_header {
+    justify-content: center;
+  }
+}
+
+/* Mobile: simple 2-column grid instead of the mosaic */
+@media (max-width: 640px) {
+  .gallery_grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 8rem;
+  }
+
+  .gallery_grid img:nth-child(n) {
+    grid-area: auto;
+  }
+}
+
+
+/* ==========================================================================
+   14. FAQ
+   ========================================================================== */
 
 .faq {
   display: grid;
   grid-template-columns: 2fr 3fr;
   align-items: start;
   gap: 4rem;
+  background: var(--cream);
   font-size: 0.85rem;
 }
 
+/* FAQ — intro column (the ".faq_intro > a" link style lives in section 04) */
 .faq h2 {
   margin-bottom: 1.5rem;
 }
 
+/* FAQ — accordion */
 .faq details {
   padding: 1.25rem 0;
   border-top: 1px solid var(--line);
@@ -754,36 +1172,67 @@ button {
   align-items: center;
   font-size: 1.1rem;
   cursor: pointer;
-  list-style: none; 
+  list-style: none;
+  transition: color 0.2s ease;
 }
 
 .faq summary::-webkit-details-marker {
-  display: none; 
+  display: none;
 }
 
 .faq summary::after {
   content: "+";
+  transition: transform 0.2s ease;
+}
+
+.faq summary:hover,
+.faq summary:focus-visible {
+  color: var(--green-soft);
 }
 
 .faq details[open] summary::after {
   content: "–";
+  transform: rotate(180deg);
 }
 
 .faq details p {
   margin: 1rem 0 0;
 }
 
-.contact {
-  font-size: 0.85rem;
-  background: linear-gradient(
-    135deg,
-    #eef2dc 0%,
-    #cddcba 35%,
-    #e3ebd0 65%,
-    #eef2dc 100%
-  );
+/* FAQ — responsive */
+@media (max-width: 960px) {
+  .faq summary {
+    justify-content: center;
+    gap: 0.75rem;
+  }
 }
 
+@media (max-width: 768px) {
+  .faq {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+
+/* ==========================================================================
+   15. CONTACT (#contact)
+   ========================================================================== */
+
+.contact {
+  font-size: 0.85rem;
+  background: linear-gradient(135deg,
+      #eef2dc 0%,
+      #cddcba 35%,
+      #e3ebd0 65%,
+      #eef2dc 100%);
+}
+
+.contact h2 {
+  margin: 3rem 0 0;
+}
+
+/* Contact — two-column grid: info card (left) + map card (right) */
 .contact_grid {
   display: grid;
   grid-template-columns: 1.3fr 1fr;
@@ -795,46 +1244,29 @@ button {
 .contact_card {
   border: 1px solid rgba(255, 255, 255, 0.75);
   border-radius: 28px;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.3),
-    rgba(205, 220, 186, 0.45)
-  );
+  background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.3),
+      rgba(205, 220, 186, 0.45));
   box-shadow: 0 18px 40px rgba(31, 61, 43, 0.12);
   overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
+.contact_card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 46px rgba(31, 61, 43, 0.16);
+}
+
+/* Contact — info card */
 .contact_info {
   grid-column: 1;
   grid-row: 1 / span 2;
   padding: 2.5rem;
 }
 
-.contact_map {
-  position: relative;
-  grid-column: 2;
-  grid-row: 1;
-  min-height: 20rem;
-  background: #dfe5cc;
-}
-
-.contact_map iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
-.contact_map_note {
-  grid-column: 2;
-  grid-row: 2;
-}
-
 .contact_info h3 {
   margin-bottom: 1.5rem;
   font-size: 2.4rem;
-  font-weight: 400;
   line-height: 1.2;
 }
 
@@ -866,6 +1298,11 @@ button {
   text-transform: uppercase;
 }
 
+.contact_btn {
+  margin-top: 0.5rem;
+}
+
+/* Contact — Facebook pill link */
 .contact_link {
   display: inline-flex;
   align-items: center;
@@ -950,36 +1387,81 @@ button {
   outline-offset: 3px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .contact_link,
-  .contact_link_icon,
+/* Contact — map card */
+.contact_map {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  min-height: 20rem;
+  background: #dfe5cc;
+}
+
+.contact_map iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Contact — responsive */
+@media (max-width: 960px) {
+  .contact_link {
+    gap: 0.6rem;
+  }
+
+  .contact_link_title {
+    white-space: nowrap;
+  }
+
   .contact_link_arrow {
-    transition: none;
-  }
-
-  .contact_link:hover,
-  .contact_link:focus-visible {
-    transform: none;
+    margin-left: 0;
   }
 }
 
-.contact_note {
-  font-size: 0.8rem;
+/* Contact — single column: info card above map */
+@media (max-width: 768px) {
+  .contact_grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    column-gap: 2rem;
+  }
+
+  .contact_info,
+  .contact_map {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .contact_info {
+    padding: 1.75rem;
+  }
+
+  .contact_map {
+    min-height: 16rem;
+  }
 }
 
-.contact_note_fb {
-  max-width: 34rem;
-  margin-bottom: 1.5rem;
+/* Very small phones: keep the Facebook button inside its card */
+@media (max-width: 380px) {
+  .contact_link {
+    max-width: 100%;
+    padding-right: 1.25rem;
+  }
+
+  .contact_link_title {
+    font-size: 1rem;
+  }
+
+  .contact_link_arrow {
+    display: none;
+  }
 }
 
-.contact_btn {
-  margin-top: 0.5rem;
-  border-radius: 999px;
-}
 
-.contact h2 {
-  margin: 3rem 0 0;
-}
+/* ==========================================================================
+   16. FOOTER
+   ========================================================================== */
 
 .footer {
   padding: 3rem var(--gutter) 2rem;
@@ -1005,9 +1487,10 @@ button {
   color: var(--lime);
 }
 
+/* Footer — "Thanks for stopping by" block */
 .footer_thanks {
   padding-bottom: 2rem;
-  border-bottom: 1px solid #4a6454;
+  border-bottom: 1px solid var(--footer-line);
 }
 
 .footer_title {
@@ -1030,13 +1513,14 @@ button {
   opacity: 0.85;
 }
 
+/* Footer — logo + visit info */
 .footer_main {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: start;
   gap: 2rem;
   padding: 2rem 0;
-  border-bottom: 1px solid #4a6454;
+  border-bottom: 1px solid var(--footer-line);
 }
 
 .footer_logo {
@@ -1047,13 +1531,14 @@ button {
 .footer_logo img {
   height: 80px;
   width: auto;
-  
   filter: brightness(0) invert(1);
+  transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
-.footer_slogan {
-  font-size: 0.8rem;
-  opacity: 0.75;
+.footer_logo:hover img,
+.footer_logo:focus-visible img {
+  transform: translateY(-3px);
+  opacity: 0.88;
 }
 
 .footer_visit {
@@ -1070,6 +1555,7 @@ button {
   opacity: 0.9;
 }
 
+/* Footer — copyright bar */
 .footer_bottom {
   display: flex;
   justify-content: space-between;
@@ -1087,298 +1573,10 @@ button {
   text-align: right;
 }
 
-@media (max-width: 1100px) {
-  .plants_grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
+/* Footer — tablet & mobile: everything stacked and centered */
 @media (max-width: 960px) {
-  .home {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-    min-height: auto;
-    padding-block: 3rem;
-  }
-
-  .home_photo,
-  .about_photo {
-    max-width: 420px;
-  }
-
-  .home_photo {
-    justify-self: start;
-  }
-
-  .about_card {
-    grid-template-columns: 1fr;
-  }
-
-  .about .about_photo img {
-    min-height: 0;
-    height: 320px;
-  }
-
-  .about .about_photo img {
-    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
-    mask-image: linear-gradient(to bottom, #000 70%, transparent);
-  }
-
-  .about_content {
-    padding: 1rem 1.5rem 2rem;
-  }
-
-  .plants_grid,
-  .help_grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 768px) {
-  .faq,
-  .contact_grid {
-    grid-template-columns: 1fr;
-  }
-
-  .faq,
-  .contact_grid {
-    gap: 2rem;
-  }
-
-  .contact_grid {
-    grid-template-rows: auto;
-    row-gap: 0.75rem;
-  }
-
-  .contact_info,
-  .contact_map,
-  .contact_map_note {
-    grid-column: 1;
-    grid-row: auto;
-  }
-
-  .contact_info {
-    padding: 1.75rem;
-  }
-
-  .contact_map {
-    min-height: 16rem;
-  }
-}
-
-@media (max-width: 640px) {
-  .header {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    padding-block: 0.5rem;
-  }
-
-  .nav_logo img {
-    height: 48px;
-  }
-
-  .ul_li {
-    gap: 1.1rem;
-    font-size: 0.9rem;
-  }
-
-  .info_strip {
-    flex-direction: column;
-    justify-content: center;
-    padding-block: 0.5rem;
-    text-align: center;
-  }
-
-  .categories {
-    padding-block: 3rem;
-  }
-
-  .plants {
-    padding-top: 3rem;
-  }
-
-  .plants_grid {
-    gap: 2rem 1rem;
-  }
-
-  .plants_cta {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .gallery_grid {
-    grid-template-columns: repeat(2, 1fr);
-    grid-auto-rows: 8rem;
-  }
-
-  .gallery_grid img:nth-child(n) {
-    grid-area: auto;
-  }
-}
-
-@media (max-width: 480px) {
-  .footer_main {
-    grid-template-columns: 1fr;
-  }
-
-  .footer_visit {
-    justify-self: start;
-    text-align: left;
-  }
-
-  .footer_bottom {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .footer_bottom p:last-child {
-    text-align: left;
-  }
-}
-
-@media (max-width: 420px) {
-  .plants_grid,
-  .help_grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Mobile and tablet hero: photo behind the headline, fade + glass for readability */
-@media (max-width: 960px) {
-  .home {
-    --hero-photo: 110vw; /* same framing at every width up to 960px */
-
-    position: relative;
-    isolation: isolate;
-    padding: calc(var(--hero-photo) * 0.72) 1rem 1.5rem;
-    background: var(--green);
-    color: var(--cream);
-  }
-
-  .home .home_photo {
-    position: absolute;
-    inset: 0 0 auto;
-    height: var(--hero-photo);
-    z-index: -1;
-    max-width: none;
-  }
-
-  .home .home_photo img {
-    height: 100%;
-    aspect-ratio: auto;
-    border-radius: 0;
-    object-position: center; /* skips the empty sky */
-  }
-
-  /* the fade: clear at the top, dark behind the text */
-  .home_photo::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      to bottom,
-      rgba(31, 61, 43, 0) 45%,
-      rgba(31, 61, 43, 0.7) 72%,
-      var(--green) 100%
-    );
-  }
-
-  .home .home_photo figcaption {
-    display: none;
-  }
-
-  .home_content .home_eyebrow,
-  .home h1 {
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
-  }
-
-  .home_content {
-    width: 100%;
-    max-width: 34rem;
-    margin-inline: auto;
-  }
-
-  .home h1 {
-    font-size: clamp(2.5rem, 12vw, 3.5rem);
-  }
-
-  .home_glass {
-    padding: 1.5rem 1.25rem;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 20px;
-    background: rgba(255, 255, 255, 0.1);
-    -webkit-backdrop-filter: blur(14px) saturate(140%);
-    backdrop-filter: blur(14px) saturate(140%);
-    box-shadow:
-      0 8px 32px rgba(0, 0, 0, 0.3),
-      inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  }
-
-  .home_actions .btn {
-    flex: 1 1 100%;
-    border-color: var(--cream);
-    color: var(--cream);
-    text-align: center;
-  }
-
-  .home_actions .btn_primary {
-    background: var(--lime);
-    border-color: var(--lime);
-    color: var(--green);
-  }
-}
-
-/* Tablet: shorter photo, and logo left / menu right */
-@media (min-width: 641px) and (max-width: 960px) {
-  .home {
-    --hero-photo: 90vw;
-    padding-top: calc(var(--hero-photo) * 0.66);
-  }
-
-  .header {
-    display: flex;
-    justify-content: space-between;
-  }
-}
-
-/* Center all text on mobile and tablet */
-@media (max-width: 960px) {
-  main,
-  .footer {
-    text-align: center;
-  }
-
-  .home_content p,
-  .categories_intro,
-  .plants_intro,
   .footer_note {
     margin-inline: auto;
-  }
-
-  .home_actions,
-  .categories_header,
-  .gallery_header {
-    justify-content: center;
-  }
-
-  .info_strip {
-    flex-direction: column;
-    justify-content: center;
-    padding-block: 0.5rem;
-  }
-
-  .plants_cta {
-    flex-direction: column;
-  }
-
-  .help_icon {
-    margin-inline: auto;
-  }
-
-  .faq summary {
-    justify-content: center;
-    gap: 0.75rem;
   }
 
   .footer_main {
@@ -1401,197 +1599,20 @@ button {
   }
 }
 
-@media (max-width: 960px) {
-  .plants_cta {
-    align-items: center;
-  }
 
-  .contact_link {
-    gap: 0.6rem;
-  }
-
-  .contact_link_title {
-    white-space: nowrap;
-  }
-
-  .contact_link_arrow {
-    margin-left: 0;
-  }
-}
-
-/* Very small phones: keep the Facebook button inside its card */
-@media (max-width: 380px) {
-  .contact_link {
-    max-width: 100%;
-    padding-right: 1.25rem;
-  }
-
-  .contact_link_title {
-    font-size: 1rem;
-  }
-
-  .contact_link_arrow {
-    display: none;
-  }
-}
-
-/* Garden-inspired hover details */
-.header .ul_li a {
-  position: relative;
-  display: inline-block;
-  padding-block: 0.35rem;
-  transition: color 0.2s ease;
-}
-
-.header .ul_li a::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--green);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.25s ease;
-}
-
-.header .ul_li a:hover,
-.header .ul_li a:focus-visible {
-  color: var(--green);
-}
-
-.header .ul_li a:hover::after,
-.header .ul_li a:focus-visible::after {
-  transform: scaleX(1);
-}
-
-.category_card,
-.plant_card,
-.help_card,
-.contact_card {
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.category_card img {
-  transition: transform 0.45s ease, filter 0.35s ease;
-}
-
-.category_card:hover img {
-  transform: scale(1.035);
-  filter: saturate(1.08);
-}
-
-.category_card h3,
-.plant_name {
-  transition: color 0.2s ease;
-}
-
-.category_card:hover h3,
-.plant_card:hover .plant_name {
-  color: #587747;
-}
-
-.plant_card:hover .plant_media img {
-  transform: scale(1.06);
-}
-
-.plant_media img {
-  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.plant_badge {
-  transition: background-color 0.25s ease, transform 0.25s ease;
-}
-
-.plant_card:hover .plant_badge {
-  background: var(--green);
-  color: var(--cream);
-  transform: translateY(2px);
-}
-
-.help_card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 24px rgba(31, 61, 43, 0.1);
-}
-
-.help_icon {
-  transition: transform 0.25s ease, background-color 0.25s ease;
-}
-
-.help_card:hover .help_icon {
-  transform: rotate(-7deg) scale(1.08);
-  background: #cbdc91;
-}
-
-.gallery_grid img {
-  transition: transform 0.35s ease, box-shadow 0.35s ease, filter 0.35s ease;
-}
-
-.gallery_grid img:hover {
-  position: relative;
-  z-index: 1;
-  transform: scale(1.025);
-  filter: saturate(1.08);
-  box-shadow: 0 10px 24px rgba(31, 61, 43, 0.2);
-}
-
-.plants_cta_link,
-.faq_intro > a {
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 4px;
-  transition: color 0.2s ease, text-decoration-color 0.2s ease;
-}
-
-.plants_cta_link:hover,
-.plants_cta_link:focus-visible,
-.faq_intro > a:hover,
-.faq_intro > a:focus-visible {
-  color: #587747;
-  text-decoration-color: currentColor;
-}
-
-.faq summary {
-  transition: color 0.2s ease;
-}
-
-.faq summary:hover,
-.faq summary:focus-visible {
-  color: #587747;
-}
-
-.faq summary::after {
-  transition: transform 0.2s ease;
-}
-
-.faq details[open] summary::after {
-  transform: rotate(180deg);
-}
-
-.contact_card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 22px 46px rgba(31, 61, 43, 0.16);
-}
-
-.footer_logo img {
-  transition: transform 0.25s ease, opacity 0.25s ease;
-}
-
-.footer_logo:hover img,
-.footer_logo:focus-visible img {
-  transform: translateY(-3px);
-  opacity: 0.88;
-}
+/* ==========================================================================
+   17. ACCESSIBILITY: REDUCED MOTION
+   Must stay last so it overrides every transition and hover movement above.
+   ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
+
+  /* Turn off transitions */
+  .btn,
   .header .ul_li a,
   .header .ul_li a::after,
-  .category_card,
   .category_card img,
   .category_card h3,
-  .plant_card,
   .plant_media img,
   .plant_badge,
   .plant_name,
@@ -1599,14 +1620,21 @@ button {
   .help_icon,
   .gallery_grid img,
   .plants_cta_link,
-  .faq_intro > a,
+  .faq_intro>a,
   .faq summary,
   .faq summary::after,
   .contact_card,
+  .contact_link,
+  .contact_link_icon,
+  .contact_link_arrow,
   .footer_logo img {
     transition: none;
   }
 
+  /* Turn off hover movement */
+  .btn:hover,
+  .btn:focus-visible,
+  .btn:active,
   .category_card:hover img,
   .plant_card:hover .plant_media img,
   .plant_card:hover .plant_badge,
@@ -1614,6 +1642,8 @@ button {
   .help_card:hover .help_icon,
   .gallery_grid img:hover,
   .contact_card:hover,
+  .contact_link:hover,
+  .contact_link:focus-visible,
   .footer_logo:hover img {
     transform: none;
   }
